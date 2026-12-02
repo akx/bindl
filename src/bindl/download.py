@@ -7,13 +7,13 @@ import logging
 from multiprocessing.pool import ThreadPool
 from pathlib import Path
 
-import httpx
+import httpx2
 
 from bindl.models import AssetInfo
 
 log = logging.getLogger(__name__)
 
-client = httpx.Client()
+client = httpx2.Client()
 atexit.register(client.close)
 
 
