@@ -1,6 +1,6 @@
 import logging
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 from bindl.download import AssetDownloadJob, DownloadJob, download_json, run_asset_download_jobs
 from bindl.models import AssetInfo, GitHubReleaseAssetFile, GitHubReleaseInfo
@@ -42,11 +42,7 @@ def download_github_assets(
 def get_latest_release(project_name: str) -> GitHubReleaseInfo:
     log.info("Finding releases for %s...", project_name)
     res = download_json(f"https://api.github.com/repos/{project_name}/releases")
-    latest_release = sorted(
-        [r for r in res if not (r["draft"] or r["prerelease"])],
-        key=lambda r: r["created_at"],
-        reverse=True,
-    )[0]
+    latest_release = max([r for r in res if not (r["draft"] or r["prerelease"])], key=lambda r: r["created_at"])
     ri = GitHubReleaseInfo(
         data=latest_release,
         name=latest_release["tag_name"].lstrip("v"),

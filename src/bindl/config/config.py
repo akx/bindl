@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import tomllib
 from functools import cached_property
 from pathlib import Path
 from typing import Annotated
@@ -8,11 +9,6 @@ from pydantic import BaseModel, Discriminator, Tag
 
 from bindl.config.source_config import GitHubSourceConfig, HTTPSourceConfig, get_source_config_type
 from bindl.config.target_config import TargetConfig
-
-try:
-    import tomllib
-except ImportError:
-    import tomli as tomllib
 
 
 class Config(BaseModel):

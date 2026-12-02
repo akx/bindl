@@ -8,3 +8,4 @@ build/
 depot
 dist/
 wheels/
+/.coverage
