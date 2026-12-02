@@ -38,7 +38,7 @@ def main():
             download_root=temp_root / "download" / release_name,
         )
     else:
-        raise ValueError("No source specified.")
+        raise RuntimeError("No source specified.")  # noqa: TRY004
     extract_root = temp_root / "extract" / release_name
     recompress_files(
         files=release_asset_files,

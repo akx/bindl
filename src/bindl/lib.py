@@ -5,10 +5,10 @@ import gzip
 import logging
 import subprocess
 import tarfile
+from collections.abc import Callable, Iterable
 from functools import partial
 from multiprocessing.pool import ThreadPool
 from pathlib import Path
-from typing import Callable, Iterable
 
 from bindl.config.target_config import TargetConfig
 from bindl.models import AssetFile, GitHubReleaseAssetFile, GitHubReleaseInfo
@@ -59,7 +59,7 @@ def recompress_files(
                 "No files to recompress. This may mean your tarball regexp config is wrong.",
             )
 
-        target_filenames = set(ct.target_filename for ct in reco_jobs)
+        target_filenames = {ct.target_filename for ct in reco_jobs}
         if len(target_filenames) != len(reco_jobs):
             raise ValueError(f"Duplicate target filenames: {target_filenames}")
 
@@ -103,7 +103,7 @@ def extract_to_temp(
             if isinstance(af, GitHubReleaseAssetFile):
                 asset_name_cleaner = partial(clean_asset_name, release=af.release)
             else:
-                asset_name_cleaner = lambda x: x  # noqa: E731
+                asset_name_cleaner = lambda x: x
             target_filename = target_config.make_target_gz_name(
                 asset=af.asset,
                 asset_name_cleaner=asset_name_cleaner,
